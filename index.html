@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misión Marte: ¿Un nuevo hogar?</title>
+    <style>
+        :root {
+            --color-primary: #2E8B57;
+            --color-secondary: #4682B4;
+            --color-accent: #CD853F;
+            --color-background: #F5F5DC;
+            --color-text: #333333;
+            --font-size: 16pt;
+            --line-height: 1.6;
+        }
+
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            font-size: var(--font-size);
+            line-height: var(--line-height);
+            color: var(--color-text);
+            background-color: var(--color-background);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        nav {
+            background-color: var(--color-secondary);
+            padding: 0.5rem;
+        }
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 0 1rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: var(--color-accent);
+        }
+
+        main {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2, h3 {
+            color: var(--color-primary);
+        }
+
+        h1 {
+            font-size: 2rem;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            border-bottom: 2px solid var(--color-accent);
+            padding-bottom: 0.5rem;
+        }
+
+        p {
+            margin: 0.5rem 0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .accordion {
+            margin: 1rem 0;
+        }
+
+        .accordion-button {
+            background-color: var(--color-secondary);
+            color: white;
+            padding: 0.8rem;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: var(--font-size);
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 1rem;
+            background-color: #f9f9f9;
+            border-radius: 0 0 5px 5px;
+        }
+
+        .accordion-content.active {
+            display: block;
+        }
+
+        .quiz {
+            margin: 1rem 0;
+        }
+
+        .quiz-question {
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .quiz-options {
+            margin-left: 1.5rem;
+        }
+
+        .quiz-option {
+            margin: 0.5rem 0;
+        }
+
+        .quiz-option input {
+            margin-right: 0.5rem;
+        }
+
+        button {
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: var(--font-size);
+            margin: 0.5rem 0;
+        }
+
+        button:hover {
+            background-color: var(--color-accent);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.8rem;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--color-secondary);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .resource-card {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 1rem;
+            margin: 1rem 0;
+            background-color: white;
+        }
+
+        .resource-card h3 {
+            margin-top: 0;
+            color: var(--color-primary);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .ods-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .ods-card {
+            background-color: white;
+            border: 1px solid var(--color-primary);
+            border-radius: 5px;
+            padding: 1rem;
+            margin: 0.5rem;
+            width: 30%;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .ods-card img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .planet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .planet-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .planet-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 1rem;
+            margin: 0.5rem;
+            width: 30%;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .keyword {
+            background-color: #fffde7;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .glossary {
+            background-color: #f0f8ff;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        .glossary-term {
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .quiz-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 300px;
+            margin: 1rem 0;
+            background-color: white;
+            border-radius: 5px;
+        }
+
+        footer {
+            background-color: var(--color-secondary);
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav li {
+                margin: 0.5rem 0;
+            }
+
+            .ods-container, .stats-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .ods-card, .stat-card {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Misión Marte: ¿Un nuevo hogar?</h1>
+        <p>Proyecto STEM interdisciplinar para 1º de ESO</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#biologia-geologia">Biología y Geología</a></li>
+            <li><a href="#fisica-quimica">Física y Química</a></li>
+            <li><a href="#matematicas">Matemáticas</a></li>
+            <li><a href="#recursos">Recursos</a></li>
+            <li><a href="#glosario">Glosario</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="inicio">
+            <div class="hero">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/800px-OSIRIS_Mars_true_color.jpg"
+                     alt="Imagen del planeta Marte con su característico color rojizo"
+                     title="Planeta Marte">
+                <h2>Bienvenidos a la Misión Marte</h2>
+                <p>
+                    En este proyecto <span class="keyword">STEM</span> exploraremos si <span class="keyword">Marte</span> podría ser un nuevo hogar para la humanidad.
+                    Analizaremos las <span class="keyword">condiciones para la vida</span>, el <span class="keyword">viaje interestelar</span> y el <span class="keyword">papel de las plantas</span> en este desafío.
+                </p>
+                <p>
+                    El proyecto está alineado con los <span class="keyword">Objetivos de Desarrollo Sostenible</span> (ODS) de la ONU,
+                    especialmente los <span class="keyword">ODS 11, 12 y 13</span>.
+                </p>
+            </div>
+
+            <h2>Conexión con los Objetivos de Desarrollo Sostenible</h2>
+            <div class="ods-container">
+                <div class="ods-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Sustainable_Development_Goal_11.svg/200px-Sustainable_Development_Goal_11.svg.png"
+                         alt="Icono ODS 11: Ciudades y comunidades sostenibles" title="ODS 11">
+                    <h3>ODS 11</h3>
+                    <p><span class="keyword">Ciudades y comunidades sostenibles</span></p>
+                    <p>Diseñaremos soluciones para adaptar entornos locales a condiciones similares a Marte, como <span class="keyword">huertos urbanos</span>.</p>
+                </div>
+
+                <div class="ods-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Sustainable_Development_Goal_12.svg/200px-Sustainable_Development_Goal_12.svg.png"
+                         alt="Icono ODS 12: Producción y consumo responsables" title="ODS 12">
+                    <h3>ODS 12</h3>
+                    <p><span class="keyword">Producción y consumo responsables</span></p>
+                    <p>Analizaremos el uso sostenible de recursos en una colonia marciana, como <span class="keyword">reciclaje</span> y <span class="keyword">energía renovable</span>.</p>
+                </div>
+
+                <div class="ods-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Sustainable_Development_Goal_13.svg/200px-Sustainable_Goal_13.svg.png"
+                         alt="Icono ODS 13: Acción por el clima" title="ODS 13">
+                    <h3>ODS 13</h3>
+                    <p><span class="keyword">Acción por el clima</span></p>
+                    <p>Estudiaremos el <span class="keyword">cambio climático</span> en la Tierra y su impacto en la habitabilidad, comparándolo con Marte.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="biologia-geologia">
+            <h2>Biología y Geología</h2>
+            <p>
+                En esta sección exploraremos los <span class="keyword">planetas del Sistema Solar</span>,
+                las <span class="keyword">capas de la Tierra</span> (geosfera, hidrosfera y atmósfera),
+                y su relación con las <span class="keyword">condiciones para la vida</span>.
+            </p>
+
+            <h3>Los Planetas del Sistema Solar</h3>
+            <div class="planet-grid">
+                <div class="planet-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Mercury_in_color_-_Prockter07-Edited.jpg/400px-Mercury_in_color_-_Prockter07-Edited.jpg"
+                         alt="Mercurio: planeta más cercano al Sol" title="Mercurio">
+                    <h4>Mercurio</h4>
+                    <p>El planeta más cercano al Sol. No tiene atmósfera y sus temperaturas son extremas.</p>
+                </div>
+
+                <div class="planet-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Venus-real_color.jpg/400px-Venus-real_color.jpg"
+                         alt="Venus: planeta con atmósfera densa de CO2" title="Venus">
+                    <h4>Venus</h4>
+                    <p>Conocido por su atmósfera densa de <span class="keyword">CO₂</span> y su efecto invernadero extremo.</p>
+                </div>
+
+                <div class="planet-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/400px-The_Earth_seen_from_Apollo_17.jpg"
+                         alt="Tierra: único planeta con vida conocida" title="Tierra">
+                    <h4>Tierra</h4>
+                    <p>Nuestro hogar. Único planeta conocido con <span class="keyword">vida</span> gracias a su atmósfera, agua líquida y temperatura adecuada.</p>
+                </div>
+
+                <div class="planet-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/400px-OSIRIS_Mars_true_color.jpg"
+                         alt="Marte: planeta rojo con potencial para la vida" title="Marte">
+                    <h4>Marte</h4>
+                    <p>El <span class="keyword">planeta rojo</span>. Tiene agua en forma de hielo y una atmósfera delgada de <span class="keyword">CO₂</span>.</p>
+                </div>
+            </div>
+
+            <h3>La Geosfera: Capas de la Tierra</h3>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Earth_cutaway_schematic-es.svg/800px-Earth_cutaway_schematic-es.svg.png"
+                 alt="Diagrama de las capas de la Tierra: corteza, manto y núcleo" title="Capas de la Tierra">
+            <div class="accordion">
+                <button class="accordion-button" onclick="toggleAccordion('geosfera')">
+                    ¿Qué es la geosfera?
+                </button>
+                <div id="geosfera" class="accordion-content">
+                    <p>
+                        La <span class="keyword">geosfera</span> es la parte sólida de la Tierra. Está compuesta por tres capas principales:
+                    </p>
+                    <ol>
+                        <li><span class="keyword">Corteza terrestre</span>: Capa más externa, donde vivimos. Tiene un espesor de 5 a 70 km.</li>
+                        <li><span class="keyword">Manto</span>: Capa intermedia, compuesta por rocas en estado sólido y parcialmente fundidas. Alcanzan temperaturas de hasta 3000°C.</li>
+                        <li><span class="keyword">Núcleo</span>: Centro de la Tierra, dividido en núcleo externo (líquido) y núcleo interno (sólido). Compuesto principalmente por hierro y níquel.</li>
+                    </ol>
+                    <p>
+                        <strong>Actividad:</strong> Imagina que viajas al centro de la Tierra. ¿Qué capas atravesarías y qué condiciones encontrarías en cada una?
+                    </p>
+                </div>
+            </div>
+
+            <h3>La Hidrosfera: Ciclo del Agua</h3>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Water_cycle-es.svg/800px-Water_cycle-es.svg.png"
+                 alt="Diagrama del ciclo del agua: evaporación, condensación, precipitación y escorrentía" title="Ciclo del agua">
+            <p>
+                El <span class="keyword">ciclo del agua</span> es el proceso por el cual el agua circula entre la Tierra y la atmósfera.
+                Incluye procesos como la <span class="keyword">evaporación</span>, <span class="keyword">condensación</span>,
+                <span class="keyword">precipitación</span> y <span class="keyword">escorrentía</span>.
+            </p>
+            <p>
+                En <span class="keyword">Marte</span>, el agua existe principalmente en forma de <span class="keyword">hielo</span> en los polos y bajo la superficie.
+            </p>
+
+            <h3>La Atmósfera Terrestre</h3>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Atmosphere_layers-es.svg/800px-Atmosphere_layers-es.svg.png"
+                 alt="Diagrama de las capas de la atmósfera: troposfera, estratosfera, mesosfera, termosfera y exosfera" title="Capas de la atmósfera">
+            <p>
+                La <span class="keyword">atmósfera</span> es la capa de gases que rodea la Tierra. Está dividida en varias capas:
+            </p>
+            <table>
+                <tr>
+                    <th>Capa</th>
+                    <th>Altitud (km)</th>
+                    <th>Características</th>
+                </tr>
+                <tr>
+                    <td>Troposfera</td>
+                    <td>0-12</td>
+                    <td>Capa más cercana a la superficie. Aquí ocurren los fenómenos meteorológicos.</td>
+                </tr>
+                <tr>
+                    <td>Estratosfera</td>
+                    <td>12-50</td>
+                    <td>Contiene la capa de ozono, que protege de la radiación ultravioleta.</td>
+                </tr>
+                <tr>
+                    <td>Mesosfera</td>
+                    <td>50-85</td>
+                    <td>Capa donde se desintegran la mayoría de los meteoritos.</td>
+                </tr>
+                <tr>
+                    <td>Termosfera</td>
+                    <td>85-600</td>
+                    <td>Temperaturas muy altas. Aquí orbitan los satélites.</td>
+                </tr>
+                <tr>
+                    <td>Exosfera</td>
+                    <td>600+</td>
+                    <td>Capa más externa, donde los gases escapan al espacio.</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="fisica-quimica">
+            <h2>Física y Química</h2>
+            <p>
+                En esta sección estudiaremos los <span class="keyword">gases de la atmósfera</span>,
+                la <span class="keyword">formación de agua</span> y su importancia para la vida en Marte.
+            </p>
+
+            <h3>Composición de la Atmósfera Terrestre y Marciana</h3>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h4>Atmósfera Terrestre</h4>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Atmosphere_composition_diagram.svg/400px-Atmosphere_composition_diagram.svg.png"
+                         alt="Diagrama de la composición de la atmósfera terrestre: 78% nitrógeno, 21% oxígeno, 1% otros gases" title="Atmósfera terrestre">
+                    <p>
+                        <span class="keyword">Nitrógeno (N₂)</span>: 78%<br>
+                        <span class="keyword">Oxígeno (O₂)</span>: 21%<br>
+                        <span class="keyword">Argón (Ar)</span>: 0.93%<br>
+                        <span class="keyword">Dióxido de carbono (CO₂)</span>: 0.04%<br>
+                        Otros gases: trazas
+                    </p>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Atmósfera Marciana</h4>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Mars_atmosphere_composition.svg/400px-Mars_atmosphere_composition.svg.png"
+                         alt="Diagrama de la composición de la atmósfera marciana: 95% CO2, 2.7% nitrógeno, 1.6% argón" title="Atmósfera marciana">
+                    <p>
+                        <span class="keyword">Dióxido de carbono (CO₂)</span>: 95%<br>
+                        <span class="keyword">Nitrógeno (N₂)</span>: 2.7%<br>
+                        <span class="keyword">Argón (Ar)</span>: 1.6%<br>
+                        <span class="keyword">Oxígeno (O₂)</span>: 0.13%<br>
+                        Otros gases: trazas
+                    </p>
+                </div>
+            </div>
+
+            <h3>Formación de Agua en Marte</h3>
+            <p>
+                En Marte, el agua puede formarse a través de reacciones químicas como:
+            </p>
+            <p>
+                <strong>Reacción de Sabatier:</strong> CO₂ + 4H₂ → CH₄ + 2H₂O
+            </p>
+            <p>
+                Esta reacción podría usarse en una colonia marciana para producir <span class="keyword">agua</span> y <span class="keyword">metano</span> (combustible).
+            </p>
+
+            <h3>Quiz: Gases de la Atmósfera</h3>
+            <div class="quiz">
+                <div class="quiz-question">
+                    ¿Cuál es el gas más abundante en la atmósfera terrestre?
+                </div>
+                <div class="quiz-options">
+                    <div class="quiz-option">
+                        <input type="radio" id="q1a" name="q1" value="a">
+                        <label for="q1a">a) Oxígeno (O₂)</label>
+                    </div>
+                    <div class="quiz-option">
+                        <input type="radio" id="q1b" name="q1" value="b">
+                        <label for="q1b">b) Nitrógeno (N₂)</label>
+                    </div>
+                    <div class="quiz-option">
+                        <input type="radio" id="q1c" name="q1" value="c">
+                        <label for="q1c">c) Dióxido de carbono (CO₂)</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    ¿Qué gas domina la atmósfera de Marte?
+                </div>
+                <div class="quiz-options">
+                    <div class="quiz-option">
+                        <input type="radio" id="q2a" name="q2" value="a">
+                        <label for="q2a">a) Nitrógeno (N₂)</label>
+                    </div>
+                    <div class="quiz-option">
+                        <input type="radio" id="q2b" name="q2" value="b">
+                        <label for="q2b">b) Oxígeno (O₂)</label>
+                    </div>
+                    <div class="quiz-option">
+                        <input type="radio" id="q2c" name="q2" value="c">
+                        <label for="q2c">c) Dióxido de carbono (CO₂)</label>
+                    </div>
+                </div>
+
+                <button class="quiz-button" onclick="checkQuiz()">Comprobar respuestas</button>
+                <div id="quiz-result" class="quiz-result"></div>
+            </div>
+        </section>
+
+        <section id="matematicas">
+            <h2>Matemáticas</h2>
+            <p>
+                En esta sección trabajaremos con <span class="keyword">estadística descriptiva</span>,
+                <span class="keyword">distancias interestelares</span> y <span class="keyword">medidas para una colonia marciana</span>.
+            </p>
+
+            <h3>Distancia Tierra-Marte</h3>
+            <p>
+                La distancia entre la Tierra y Marte varía debido a sus órbitas elípticas.
+                La distancia <span class="keyword">mínima</span> es de aproximadamente <span class="keyword">54.6 millones de km</span>,
+                y la <span class="keyword">máxima</span> de <span class="keyword">401 millones de km</span>.
+            </p>
+            <p>
+                <strong>Actividad:</strong> Si un cohete viaja a 20,000 km/h, ¿cuánto tardaría en llegar a Marte en su punto más cercano?
+            </p>
+            <div class="resource-card">
+                <h4>Cálculo:</h4>
+                <p>
+                    Tiempo = Distancia / Velocidad<br>
+                    Tiempo = 54,600,000 km / 20,000 km/h = <span id="time-result">?</span> horas<br>
+                    <span id="time-result-days">?</span>
+                </p>
+                <button onclick="calculateTime()">Calcular</button>
+            </div>
+
+            <h3>Medidas de una Colonia Marciana</h3>
+            <p>
+                Para diseñar una colonia en Marte, debemos considerar:
+            </p>
+            <ul>
+                <li><span class="keyword">Área</span>: Espacio necesario para vivienda, cultivos y laboratorios.</li>
+                <li><span class="keyword">Volumen de aire</span>: Cantidad de aire respirable por persona.</li>
+                <li><span class="keyword">Recursos</span>: Agua, comida y energía necesarios.</li>
+            </ul>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h4>Consumo Diario por Persona</h4>
+                    <p>
+                        <span class="keyword">Agua</span>: 3-5 litros<br>
+                        <span class="keyword">Comida</span>: 2,000-2,500 kcal<br>
+                        <span class="keyword">Oxígeno</span>: 0.84 kg
+                    </p>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Ejemplo de Colonia</h4>
+                    <p>
+                        Para 10 personas:<br>
+                        <span class="keyword">Agua diaria</span>: 30-50 litros<br>
+                        <span class="keyword">Comida diaria</span>: 20,000-25,000 kcal<br>
+                        <span class="keyword">Oxígeno diario</span>: 8.4 kg
+                    </p>
+                </div>
+            </div>
+
+            <h3>Gráfico de Datos Ambientales</h3>
+            <p>
+                A continuación, se muestra un gráfico simple con datos ambientales de Marte:
+            </p>
+            <div class="chart-container">
+                <canvas id="marsChart"></canvas>
+            </div>
+        </section>
+
+        <section id="recursos">
+            <h2>Recursos</h2>
+            <p>
+                Aquí encontrarás <span class="keyword">simuladores</span>, <span class="keyword">vídeos</span> y <span class="keyword">lecturas</span>
+                para profundizar en los temas del proyecto.
+            </p>
+
+            <h3>Simuladores</h3>
+            <div class="resource-card">
+                <h4>Simulador de Órbitas Planetarias</h4>
+                <p>
+                    Explora las órbitas de los planetas del Sistema Solar y calcula las distancias entre ellos.
+                </p>
+                <p>
+                    <a href="https://phet.colorado.edu/sims/html/gravity-and-orbits/latest/gravity-and-orbits_es.html" target="_blank">
+                        Acceder al simulador (PhET)
+                    </a>
+                </p>
+                <img src="https://phet.colorado.edu/sims/html/gravity-and-orbits/latest/gravity-and-orbits-600.png"
+                     alt="Captura del simulador de órbitas planetarias de PhET" title="Simulador de órbitas">
+            </div>
+
+            <div class="resource-card">
+                <h4>Simulador de Atmósfera Marciana</h4>
+                <p>
+                    Experimenta con la composición de la atmósfera de Marte y su efecto en la temperatura.
+                </p>
+                <p>
+                    <a href="https://mars.nasa.gov/gamee-rover/" target="_blank">
+                        Acceder al simulador (NASA)
+                    </a>
+                </p>
+                <img src="https://mars.nasa.gov/system/resources/detail_files/24474_PIA24738-1600x900.jpg"
+                     alt="Imagen de un rover en Marte" title="Rover en Marte">
+            </div>
+
+            <h3>Vídeos</h3>
+            <div class="resource-card">
+                <h4>¿Por qué Marte?</h4>
+                <p>
+                    Vídeo explicativo sobre las razones para explorar Marte y su potencial como nuevo hogar.
+                </p>
+                <p>
+                    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">
+                        Ver vídeo (YouTube)
+                    </a>
+                </p>
+                <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg"
+                     alt="Miniatura del vídeo ¿Por qué Marte?" title="Vídeo ¿Por qué Marte?">
+            </div>
+
+            <div class="resource-card">
+                <h4>El Ciclo del Agua en la Tierra y Marte</h4>
+                <p>
+                    Comparación del ciclo del agua en ambos planetas.
+                </p>
+                <p>
+                    <a href="https://www.youtube.com/watch?v=H2oJ9i3z25c" target="_blank">
+                        Ver vídeo (YouTube)
+                    </a>
+                </p>
+                <img src="https://img.youtube.com/vi/H2oJ9i3z25c/mqdefault.jpg"
+                     alt="Miniatura del vídeo sobre el ciclo del agua" title="Vídeo ciclo del agua">
+            </div>
+
+            <h3>Lecturas</h3>
+            <div class="resource-card">
+                <h4>Artículo: La Atmósfera de Marte</h4>
+                <p>
+                    Artículo científico sobre la composición y características de la atmósfera marciana.
+                </p>
+                <p>
+                    <a href="https://es.wikipedia.org/wiki/Atm%C3%B3sfera_de_Marte" target="_blank">
+                        Leer artículo (Wikipedia)
+                    </a>
+                </p>
+            </div>
+
+            <div class="resource-card">
+                <h4>Libro: "Marte: El Planeta Rojo"</h4>
+                <p>
+                    Libro divulgativo sobre la exploración de Marte y su potencial para la vida humana.
+                </p>
+                <p>
+                    <a href="https://www.nasa.gov/specials/mars/" target="_blank">
+                        Más información (NASA)
+                    </a>
+                </p>
+            </div>
+        </section>
+
+        <section id="glosario">
+            <h2>Glosario</h2>
+            <p>
+                Definiciones de los términos clave utilizados en el proyecto.
+            </p>
+
+            <div class="glossary">
+                <div>
+                    <span class="glossary-term">Atmósfera:</span>
+                    <p>Capa de gases que rodea un planeta o cuerpo celeste.</p>
+                </div>
+
+                <div>
+                    <span class="glossary-term">Biosfera:</span>
+                    <p>Conjunto de todos los seres vivos de la Tierra y sus interacciones.</p>
+                </div>
+
+                <div>
+                    <span class="glossary-term">Ciclo del agua:</span>
+                    <p>Proceso natural por el cual el agua circula entre la Tierra y la atmósfera en diferentes estados (líquido, sólido, gaseoso).</p>
+                </div>
+
+                <div>
+                    <span class="glossary-term">Dióxido de carbono (CO₂):</span>
+                    <p>Gas compuesto por carbono y oxígeno. Es uno de los principales gases de efecto invernadero.</p>
+                </div>
+
+                <div>
+                    <span class="glossary-term">Efecto invernadero:</span>
+                    <p>Fenómeno natural por el cual ciertos gases en la atmósfera retienen calor, manteniendo la temperatura de la Tierra.</p>
+                </div>
+
+                <div>
+                    <span class="glossary-term">Exosfera:</span>
+                    <p>Capa más externa de la atmósfera terrestre, donde los gases escapan al espacio.</p>
+                </div>
+
+                <div>
+                    <span class="glossary-term">Geosfera:</span>
+                    <p>Parte sólida de la Tierra, compuesta por la corteza, el manto y el núcleo.</p>
+                </div>
+
+                <div>
+                    <span class="glossary-term">Hidrosfera:</span>
+                    <p>Conjunto de todas las aguas de la Tierra, en sus diferentes estados (líquido, sólido, gaseoso).</p>
+                </div>
+
+                <div>
+                    <span class="glossary-term">Metano (CH₄):</span>
+                    <p>Gas compuesto por carbono e hidrógeno. Puede usarse como combustible.</p>
+                </div>
+
+                <div>
+                    <span class="glossary-term">ODS (Objetivos de Desarrollo Sostenible):</span>
+                    <p>Conjunto de 17 objetivos adoptados por la ONU para lograr un futuro sostenible para todos.</p>
+                </div>
+
+                <div>
+                    <span class="glossary-term">Órbita:</span>
+                    <p>Trayectoria que sigue un cuerpo celeste alrededor de otro debido a la fuerza de gravedad.</p>
+                </div>
+
+                <div>
+                    <span class="glossary-term">Oxígeno (O₂):</span>
+                    <p>Gas esencial para la respiración de la mayoría de los seres vivos.</p>
+                </div>
+
+                <div>
+                    <span class="glossary-term">STEM:</span>
+                    <p>Acrónimo de Ciencia, Tecnología, Ingeniería y Matemáticas (Science, Technology, Engineering, Mathematics).</p>
+                </div>
+
+                <div>
+                    <span class="glossary-term">Terriformación:</span>
+                    <p>Proceso hipotético de modificar un planeta para hacerlo habitable para los seres humanos.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <h3>Fuentes y Recursos</h3>
+        <p>
+            Este proyecto ha sido desarrollado en el marco del <strong>Decreto 175/2022</strong> y el <strong>Decreto 480/2024</strong> de la Generalitat de Catalunya.
+        </p>
+        <p>
+            <strong>Fuentes de imágenes:</strong>
+            <a href="https://commons.wikimedia.org/" target="_blank" style="color: white;">Wikimedia Commons</a>,
+            <a href="https://www.nasa.gov/" target="_blank" style="color: white;">NASA</a>,
+            <a href="https://phet.colorado.edu/" target="_blank" style="color: white;">PhET Interactive Simulations</a>.
+        </p>
+        <p>
+            <strong>Recursos educativos:</strong>
+            <a href="https://mars.nasa.gov/" target="_blank" style="color: white;">NASA Mars Exploration</a>,
+            <a href="https://phet.colorado.edu/" target="_blank" style="color: white;">PhET Simulations</a>,
+            <a href="https://www.youtube.com/" target="_blank" style="color: white;">YouTube</a>.
+        </p>
+        <p>
+            &copy; 2026 - Proyecto STEM: Misión Marte, ¿un nuevo hogar?
+        </p>
+    </footer>
+
+    <script>
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            content.classList.toggle("active");
+        }
+
+        function checkQuiz() {
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const result = document.getElementById("quiz-result");
+
+            if (!q1 || !q2) {
+                result.textContent = "Por favor, responde a todas las preguntas.";
+                result.style.display = "block";
+                result.style.backgroundColor = "#ffebee";
+                return;
+            }
+
+            let score = 0;
+            if (q1.value === "b") score++;
+            if (q2.value === "c") score++;
+
+            result.style.display = "block";
+            if (score === 2) {
+                result.textContent = "¡Correcto! Has acertado todas las preguntas.";
+                result.style.backgroundColor = "#e8f5e9";
+            } else if (score === 1) {
+                result.textContent = "Has acertado 1 de 2 preguntas. ¡Sigue intentándolo!";
+                result.style.backgroundColor = "#fff8e1";
+            } else {
+                result.textContent = "No has acertado ninguna. Revisa los contenidos y vuelve a intentarlo.";
+                result.style.backgroundColor = "#ffebee";
+            }
+        }
+
+        function calculateTime() {
+            const distance = 54600000;
+            const speed = 20000;
+            const timeHours = distance / speed;
+            const timeDays = timeHours / 24;
+
+            document.getElementById("time-result").textContent = timeHours.toFixed(0);
+            document.getElementById("time-result-days").textContent = timeDays.toFixed(1) + " días (aproximadamente)";
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('marsChart').getContext('2d');
+            const data = {
+                labels: ['Temperatura (°C)', 'Presión (hPa)', 'CO₂ (%)', 'N₂ (%)', 'O₂ (%)'],
+                datasets: [{
+                    label: 'Datos Ambientales de Marte',
+                    data: [-63, 6, 95, 2.7, 0.13],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(255, 206, 86, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(153, 102, 255, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            };
+
+            const config = {
+                type: 'bar',
+                data: data,
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Datos Ambientales Promedio en Marte',
+                            font: { size: 16 }
+                        },
+                        legend: { display: false }
+                    }
+                }
+            };
+
+            new Chart(ctx, config);
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</body>
+</html>
